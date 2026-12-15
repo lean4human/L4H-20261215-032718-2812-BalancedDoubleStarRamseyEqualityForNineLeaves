@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032718-2812-BalancedDoubleStarRamseyEqualityForNineLeaves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ecaa4973a0033b9aaef047ca32d9e1d5e3580ecad782227ac4c0b57344cb766c",
+      "source": {
+        "revision": "a35c11ccec6b60dcd5dd35ae78f6b9a6424bebac",
+        "path": "README.md",
+        "sha256": "7731225c966cb051a144603dfd9082c92badfa9d3bff521fca6fa852c7517c06",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, Section Nine, second sentence of Problem Nine dot One, the case of nine leaves at each centre.",
+        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed the question. The Trureturing team later resolved this case by constructing a three-colouring of the twenty-vertex complete graph that avoids the required copy.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出此问。Trureturing 团队随后在二十阶完全图上构造了不含所求副本的三边染色，给出了否定答案。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Does $R^3_2(D(9,9))=20$ hold? Equivalently, does every edge colouring of $K_{20}$ with three available colours contain a copy of $D(9,9)$ whose edges all avoid one common colour?",
+          "title": "Khamseh and Safareh’s double-star Ramsey equality with nine leaves at each centre",
+          "value": "This decides whether using a complete host with exactly as many vertices as the tree suffices to force a colour-avoiding copy in this case."
+        },
+        "zh": {
+          "statement": "是否有 $R^3_2(D(9,9))=20$？等价地，对完全图 $K_{20}$ 的每一种三边染色，是否都存在一个 $D(9,9)$ 副本，使它的所有边都避开同一种颜色？",
+          "title": "Khamseh 与 Safareh 的九叶平衡双星拉姆齐数等号问题",
+          "value": "本题判定完全图与这棵树的顶点数相同时，是否已经足以保证任意三边染色都含有避色副本。"
+        }
+      }
+    }
+  }
 }
