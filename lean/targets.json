@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ecaa4973a0033b9aaef047ca32d9e1d5e3580ecad782227ac4c0b57344cb766c",
-      "source": {
-        "revision": "a35c11ccec6b60dcd5dd35ae78f6b9a6424bebac",
-        "path": "README.md",
-        "sha256": "7731225c966cb051a144603dfd9082c92badfa9d3bff521fca6fa852c7517c06",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Page seven, Section Nine, second sentence of Problem Nine dot One, the case of nine leaves at each centre.",
-        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed the question. The Trureturing team later resolved this case by constructing a three-colouring of the twenty-vertex complete graph that avoids the required copy.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出此问。Trureturing 团队随后在二十阶完全图上构造了不含所求副本的三边染色，给出了否定答案。"
-      },
       "reading": {
         "en": {
           "statement": "Does $R^3_2(D(9,9))=20$ hold? Equivalently, does every edge colouring of $K_{20}$ with three available colours contain a copy of $D(9,9)$ whose edges all avoid one common colour?",
@@ -36,7 +23,44 @@
           "title": "Khamseh 与 Safareh 的九叶平衡双星拉姆齐数等号问题",
           "value": "本题判定完全图与这棵树的顶点数相同时，是否已经足以保证任意三边染色都含有避色副本。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "至多十九阶时顶点数不足。在二十阶时任一普通副本覆盖宿主。等号命题允许只用一种或两种颜色的染色，也覆盖三种颜色均使用的染色。",
+        "correspondence": {
+          "conclusion": "判定 R^3_2(D(9,9))=20 是否成立。等价地，对每个 K₂₀ 的三边染色 χ，存在共同遗漏的颜色 c 和一个 D(9,9) 的避色副本。",
+          "correspondence": "冻结 README 第 5、13 行给出等号、等价染色命题和顶点数下界。Target 第 4–15 行定义两中心和两组叶，随后对所有 χ 量化并在同一 χ 内取 c 与 f，以图包含检验整份副本。登记的中英题面与这一量词次序一致。",
+          "definitions": "采用第 1 页 Definition 1.1 与 D(a,b) 的定义。三边染色是无向边到三个可用标签的函数。避色副本是一个普通子图，其所有树边共同遗漏至少一种颜色。Ramsey 数是每种染色都强制出现这种副本的最小宿主阶。 https://arxiv.org/pdf/2612.18292v1#page=1",
+          "hypotheses": "a=b=9，t=3。D(9,9) 恰有二十个顶点，宿主为 K₂₀。三种颜色可有未用的标签，副本顶点之间允许有额外宿主边。",
+          "reviewer": "site-review-0zB_X07iVa_25y9HDuU6Je6sk2vGrIVuD9T7xxrbInE",
+          "scope": "本条仅取第二句的 a=9 实例。第一句研究最小反例叶数，第二句逐一要求判定所列余下的平衡叶数。Problem 9.2 的极限和线性超额另有范围。Sun 的 Conjecture 3.11 请求仅作审核结构实例。 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8",
+          "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh 的论文《On (t−1)-chromatic Ramsey number of double stars》，arXiv:2612.18292v1，2026-12-11。固定 PDF 的印刷和 PDF 页码均为第 7 页，第 9 节 Problem 9.1 第二句，公式按原版上下标还原。“Decide whether $R^3_2(D(a,a)) = 2a + 2$ in the remaining balanced cases $2 \\le a \\le 9$ and $a \\in \\{11, \\ldots, 27\\} \\setminus \\{15\\}$.” https://arxiv.org/pdf/2612.18292v1#page=7"
+        },
+        "dependencies": "Target 仅导入 Mathlib，使用 SimpleGraph、TopEdgeLabeling、labelGraph、图补、map、图序、Fin、Bool、Sum 和 Equiv。等号与染色命题的数学转换使用原文 Definition 1.1、顶点数下界及有限等基数单射的满射性。",
+        "domains": "宿主顶点 Fin 20，颜色 Fin 3，树顶点 Bool ⊕ (Fin 9 ⊕ Fin 9)。目标是闭合 Prop，所有量词在固定的九叶实例内。",
+        "evidence": {
+          "audit_sha256": "dd4aa4f7ad9e94241ce5e80626e2fb708fa341c763cdd77cc26c37d85b45b11a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f56b60c6a95b9c3e71a6d1a62a9c12f9009ba3a93ecb9c63aa166de32c53513b"
+        },
+        "nonvacuity": "有常值染色和显式的树到宿主顶点双射。固定基表还产生一个合规且真实使用三种颜色的二十阶坏染色，足以否证全称命题。",
+        "preparer": "site-publication-a35c11ccec6b60dcd5dd35ae78f6b9a6424bebac",
+        "reviewer": "site-review-0zB_X07iVa_25y9HDuU6Je6sk2vGrIVuD9T7xxrbInE",
+        "source_sha256": "7731225c966cb051a144603dfd9082c92badfa9d3bff521fca6fa852c7517c06",
+        "target_digest": "ecaa4973a0033b9aaef047ca32d9e1d5e3580ecad782227ac4c0b57344cb766c"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, Section Nine, second sentence of Problem Nine dot One, the case of nine leaves at each centre.",
+        "path": "README.md",
+        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed the question. The Trureturing team later resolved this case by constructing a three-colouring of the twenty-vertex complete graph that avoids the required copy.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出此问。Trureturing 团队随后在二十阶完全图上构造了不含所求副本的三边染色，给出了否定答案。",
+        "revision": "a35c11ccec6b60dcd5dd35ae78f6b9a6424bebac",
+        "sha256": "7731225c966cb051a144603dfd9082c92badfa9d3bff521fca6fa852c7517c06"
+      },
+      "state": "ready",
+      "target_digest": "ecaa4973a0033b9aaef047ca32d9e1d5e3580ecad782227ac4c0b57344cb766c"
     }
   }
 }
