@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n≤19 时任意顶点单射均因基数不足而不可能。n=20 是可容纳树的第一阶。在更大的宿主中可以把染色限制到任一二十顶点集，所以 P(20) 会推出 P(n) 对所有 n≥20 成立。九是原文第一段叶数范围的端点。",
+      "clause": "fixed-ramsey-equality",
+      "conclusion": "若 R^3_2(D(9,9))=20，则 P(20) 由最小强制阶的定义成立。若 P(20) 成立，则最小强制阶至多二十，与二十的下界合并即为等号。冻结命题是这个等价的全称染色形式。K₂₀ 的坏染色否证 P(20)，故 R^3_2(D(9,9))≥21。",
+      "definitions": "R^3_2(D(9,9)) 依 Definition 1.1 是 min{n : P(n)}。D(9,9) 有 2+9+9=20 个顶点。三色标签可以有未取到的值。P(20) 的副本可用把二十个树顶点映上二十个宿主顶点的双射表示。",
+      "dependencies": "有限集合基数、普通图子图、染色沿顶点子集限制、Definition 1.1 与 Corollary 3.2。Lean 用 Mathlib 的有限类型、边标记和图包含表达 P(20)。",
+      "hypotheses": "只取平衡叶数 a=9 和可用颜色数 t=3。Corollary 3.2 适用于 a≥1 和 t≥3，给出 R^3_2(D(9,9))≤29，保证最小值存在。树的顶点数给出 R^3_2(D(9,9))≥20。",
+      "nonvacuity": "Fin 20 的 190 条无向边可以全部赋同一标签。该实例有树的双射放置并可遗漏另一个标签。问题要求对包括复算所得坏染色在内的全部染色成立。",
+      "quantifiers": "令 P(n) 表示对 K_n 的每一种三边染色 χ，存在同一个被该副本遗漏的颜色 c 和一个 D(9,9) 普通子图副本。Ramsey 定义先取使 P(n) 成立的最小自然数 n。冻结 Lean 固定 n=20，对每个 χ 依次要求这些见证。",
+      "scope_and_credit": "README 第 5、13 行与 Target 第 4、16–18 行对应。Amir Khamseh 和 Mohammad Hassan Safareh 在 Problem 9.1 第二句提出这一判定。Trureturing 的先前反例由该组的放大声明提供。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://arxiv.org/pdf/2612.18292v1#page=7 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个 Fin 9 的索引均恰为 0 到 8。两个分支里同一索引代表不同顶点。中心相等的分支由不等式排除自环，叶与叶分支恒假，中心与叶的规则包含两种定序。",
+      "clause": "nine-leaf-tree",
+      "conclusion": "邻接逐项给出原文 D(9,9)。两个中心各度十，十八个叶各度一，边数为 1+9+9=19，顶点数为 2+9+9=20。每个叶都经所属中心连通，中心间有唯一中央边，故所得图为所要求的树。",
+      "definitions": "外和的 Bool 分支是两个中心。内和的两个 Fin 9 分支是互不相交的叶组。两个不同的中心相邻。第一组每个叶仅邻接 false 中心。第二组每个叶仅邻接 true 中心。任何两个叶均不相邻。",
+      "dependencies": "Mathlib SimpleGraph 的对称及无自环条件，Bool、Fin 和 Sum。上游 doubleStar 把同一邻接规则用于参数 a。",
+      "hypotheses": "采用原文的有限简单图定义与 D(a,b) 的中央边加两组悬挂边构造。a=b=9 满足 1≤a≤b。Bool 与互不相交的两份 Fin 9 给出各顶点的不同身份。",
+      "nonvacuity": "两个中心直接相连。每组均具有九个实际顶点，例如索引零给出两个不同的叶及各自的悬挂边。",
+      "quantifiers": "a 在本条固定为 9。对任何两个树顶点 u、v 定义邻接。两类叶子各由所有 Fin 9 的索引给出。",
+      "scope_and_credit": "README 第 13 行与 Target 第 4–15 行对应。D(a,b) 的定义来自 Khamseh 与 Safareh 的引言，九叶的参数由其 Problem 9.1 第二句固定。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=7 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L225-L242",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "颜色可只用一种、恰用两种或三种全用。对角顶点对无边，不接受标签。两个顶点交换次序也指向同一条边。",
+      "clause": "all-edge-colourings",
+      "conclusion": "每个纸面染色经标签重命名得到冻结量词中的一个 χ，反向重命名得到原染色。因此全称域与论文固定三色及二十阶时的全称域相同。",
+      "definitions": "Fin 20 是 K₂₀ 的顶点集，顶图的边恰为不同顶点之间的无向边。Fin 3 的标签 0、1、2 经加一与论文的 1、2、3 一一对应。边标记是从边集到标签集的函数。",
+      "dependencies": "Mathlib 的顶简单图、无向边标记和有限类型。颜色双射保持遗漏关系。",
+      "hypotheses": "K₂₀ 是有限简单完全图。论文 Definition 1.1 前的约定允许使用三种可用颜色中的任意子集。冻结域没有满射条件。",
+      "nonvacuity": "给 190 条边全部赋标签 0 就构造了一个 χ。固定上游颜色表的二十阶放大产生另一个 χ，三种标签均出现。",
+      "quantifiers": "每个 χ : SimpleGraph.TopEdgeLabeling (Fin 20) (Fin 3) 都在外层全称量词内。每个无序的不同宿主顶点对恰有一个标签。",
+      "scope_and_credit": "README 第 5、13 行与 Target 第 16 行对应。允许颜色未用的约定来自 Khamseh 与 Safareh 的第 1 节。 https://arxiv.org/pdf/2612.18292v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "副本只用一种颜色时有两个可选遗漏色。恰用两种颜色时遗漏色唯一。三种颜色均出现在同一副本的十九条边上时没有遗漏色。为每条边分别选一种它未用的颜色会遗漏原题的公共约束。",
+      "clause": "common-omitted-colour",
+      "conclusion": "给定原文副本与其任一遗漏色 c，其每条树边都在补图内，故满足 Lean 的图包含。反向从图包含可逐边推出每条树边的标签都不同于同一个 c，得到原文的一份避色副本。",
+      "definitions": "χ.labelGraph c 保留标签等于 c 的边。其简单图补图在不同顶点间恰保留标签不等于 c 的边。映射后的整张双星图包含于该补图，等价于该副本遗漏至少一种颜色，亦即最多使用两种颜色。",
+      "dependencies": "Mathlib 的 TopEdgeLabeling.labelGraph、SimpleGraph 补图、图映射和图序。非对角边的补图邻接就是其 χ 标签不等于 c。",
+      "hypotheses": "χ 给 K₂₀ 的每条边赋恰一个标签，f 的单射性保证树边像的两端不同。原文的 colour-avoiding 指至少一种颜色在副本边集中缺席。",
+      "nonvacuity": "在常值 0 染色中可取 c=1 和任一双星双射。若先全局指定某个 c，则常值 c 染色会使每条树边使用该颜色，说明存在量词的位置具有数学意义。",
+      "quantifiers": "对当前的每一个 χ，存在 c∈Fin 3 和同一个副本映射 f，使每条 D(9,9) 的边经 f 映到标签不等于 c 的边。c 可随 χ 和所选副本变化。",
+      "scope_and_credit": "README 第 5 行与 Target 第 16–18 行对应。避色约定和量词来自 Khamseh 与 Safareh 的 Definition 1.1。 https://arxiv.org/pdf/2612.18292v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K₁₉ 上没有这样的单射。K₂₀ 上没有剩余顶点。K₂₁ 上普通副本可留下一个顶点，固定目标的双射编码依赖 n=20。",
+      "clause": "spanning-vertex-map",
+      "conclusion": "原文的每个普通避色副本都供给冻结目标要求的 f。冻结目标的 f 也提供纸面普通副本的顶点映射，边条件由下一行的包含式给出。",
+      "definitions": "Lean 的 ≃ 是有限集合的双射。普通子图副本用一个不识别不同树顶点的映射，再检验每条树边的像。两边顶点集基数都是二十，单射与双射在此等价。",
+      "dependencies": "有限集合等基数时单射和双射的对应、Equiv.toEmbedding、Bool 和 Fin 的基数。上游 HasSpanningCopy 使用同一等基数结构。",
+      "hypotheses": "宿主恰为 K₂₀，树为 D(9,9)。由二十元集合到二十元集合的单射有二十个像，必覆盖宿主。任一双射通过 toEmbedding 给出单射。",
+      "nonvacuity": "可将 false、true 中心映到 0、1。第一组索引 i 映到 2+i，第二组索引 i 映到 11+i，得到明确的双射。在常值边染色下可再选择一个未用色得到完整副本。",
+      "quantifiers": "在每个 χ 的作用域内，存在从两中心及两组九叶到 Fin 20 的 f。原文普通副本所需的顶点单射在这一固定阶上也是满射。",
+      "scope_and_credit": "README 第 5、13 行与 Target 第 4、16–18 行对应。Khamseh 与 Safareh 给出的双星顶点数与九叶判定固定了所需基数。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=7 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L225-L242",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个叶的宿主像之间可以有边，无论该边是否为 c 色。若中央边或者任意一条悬挂边为 c 色，则同一 c 与 f 不能见证包含。",
+      "clause": "ordinary-copy",
+      "conclusion": "包含式成立时可在该补图中选择映射得到的树边作为子图，反向从普通避色副本取得这一包含式。条件对树的非边不施加任何标签或邻接要求。",
+      "definitions": "doubleStar.map f.toEmbedding 的边恰是树边在 f 下的像。SimpleGraph 上的 ≤ 是邻接蕴涵。因此包含式只检验树中实际存在的十九条边。",
+      "dependencies": "Mathlib SimpleGraph.map、SimpleGraph 的图序、顶图边标记及补图。上游 HasCopy 用普通顶点单射，HasSpanningCopy 在同阶用双射。",
+      "hypotheses": "f 是双射且已取底层单射。两个中心的边和十八条悬挂边全部受检验。原文的 copy 指普通子图，允许副本顶点间存在宿主额外边。",
+      "nonvacuity": "常值 0 染色的颜色 1 补图是整个 K₂₀，任何双星双射都给出图包含，且宿主有 171 条额外边。这说明允许普通子图在目标中具有实际作用。",
+      "quantifiers": "固定一次 χ 后，所选的 c 与 f 作用于所有树顶点对。对任意树边 uv，宿主边 f(u)f(v) 必存在于所选颜色类的补图。",
+      "scope_and_credit": "README 第 5、13 行与 Target 第 18 行对应。普通副本和 colour-avoiding 的原始定义归于 Khamseh 与 Safareh。Trureturing 后续引用的两个谓词使用同一图包含。 https://arxiv.org/pdf/2612.18292v1#page=1 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L225-L242 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L30-L33",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f56b60c6a95b9c3e71a6d1a62a9c12f9009ba3a93ecb9c63aa166de32c53513b",
+  "repository": "lean4human/L4H-20261215-032718-2812-BalancedDoubleStarRamseyEqualityForNineLeaves",
+  "reviewer_operation": "site-review-0zB_X07iVa_25y9HDuU6Je6sk2vGrIVuD9T7xxrbInE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接从固定 paper.pdf 提取第 1、7、8 页。第 1 页显示论文题名、两位作者、arXiv 版本和 2026-12-11 的日期。PDF 重算 SHA-256 为 0d8225ac703a2fed6bfd0d990149726d6652a9aff0efb32de5f435a4c658349c，与 identity.json 和交接一致。第 7 页 Problem 9.1 的第二句是“Decide whether $R^3_2(D(a,a)) = 2a + 2$ in the remaining balanced cases $2 \\le a \\le 9$ and $a \\in \\{11, \\ldots, 27\\} \\setminus \\{15\\}$.”其中 and 并列两个待判定的平衡叶数范围，九是第一段的端点。代入得到 2·9+2=20。第一句询问满足严格不等式的最小 a。纸面 Theorem 1.3 的严格下界适用于 a∈{10,15} 或 a≥28，覆盖范围不含九。第 8 页 Problem 9.2 是极限等问题，目录名以及同目录 dossier、identity、proofs 中的已证收敛记录均对应 9.2。固定论文是本条原始题号的依据。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8\n\nadmin-current.json 与 registered-context.json 的 body 相同。永久题号为 L4H-20261215-032718-2812-BalancedDoubleStarRamseyEqualityForNineLeaves，内部记录 ID 为 6b20b3966b60a4682e2f2812。登记与发布修订均为 1。coordinates.json 与 review-context.json 完全相同，review-entry.original.json 的共享字段一致，来源审核状态为 awaiting_review。源提交为 a35c11ccec6b60dcd5dd35ae78f6b9a6424bebac。README 第 1、5、9、13 行与登记英文题名、题面、出处、假设逐字一致，标题行另有 Markdown 标记。解码的登记 leanStatement 与冻结 Target.lean 的 UTF-8 字节及末尾换行完全一致，重算 SHA-256 为 ecaa4973a0033b9aaef047ca32d9e1d5e3580ecad782227ac4c0b57344cb766c，与冻结坐标和交接目标一致。题面三处数学记号逐项相同，假设六处数学记号在两种语言重复次数相同，最小 n 与 K_n 在两种句法中的出现顺序互换。中英均保持 R^3_2 的上下标、D(9,9)、K₂₀、原色域 {1,2,3} 与 ≥20。中文明确称两组叶互不重叠，英文的 pendant leaves 结合树定义和中心邻接给出同一条件。\n\n按 Definition 1.1，令 P(n) 表示每种 K_n 三边染色都存在避色 D(9,9) 普通子图。任意少于二十顶点的宿主缺少足够的顶点，故 R^3_2(D(9,9))≥20。Corollary 3.2 给出有限上界 3·9+2=29。P(20) 若真，最小强制阶便至多二十，故等于二十。反过来，最小强制阶等于二十时 P(20) 就成立。若在更小阶有 P(n)，限制任一 K₂₀ 染色到 n 顶点即可得到副本，故 K₂₀ 的坏染色也可直接推出最小强制阶至少二十一。给定 χ，原文的副本顶点单射因两端等基数而成为双射 f。重命名颜色识别 {1,2,3} 与 Fin 3。补图在不同顶点间恰保留非 c 边，所以图包含当且仅当 f 保留所有树边且同一个 c 在这些边上缺席。整个对应可反向，量词和普通子图类型均保持。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3\n\n管理登记 content.references 实际保存三条。主条角色为 open-as-of，日期 2026-12-11，origin 年份 2026，proposers 为 Amir Khamseh 与 Mohammad Hassan Safareh。中英定位都指第 7 页第 9 节 Problem 9.1 第二句九叶实例，由原文的 Open problems 节支持其在该版提出时的状态。Definition 1.1 与双星顶点数下界是第 1 页的背景引文，记录省略了 role 字段。第三条实际角色为 prior-solution，固定指向 Trureturing 提交 521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f 中 BlowupLowerBound.lean 第 127–144 行。预览保留三个引文的同一角色值和角色省略情况，登记的中英定位及 priorCredit 把提问和后续答案分别归给两位论文作者及 Trureturing 团队。论文参考文献 [2] 在引言被归入多色单色副本研究，避色定义与九叶反例的证据来自上述论文正文和上游声明。 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem1 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144\n\n按交接路径读取并重算校验两份固定 Lean 上游文件的摘要。SixLeafWitness.lean 的 SHA-256 为 64ae585d9039ca698f14976fc9b8b77b3a3512c2d7a17b7857fa4532ff8690b9，BlowupLowerBound.lean 的 SHA-256 为 9b011acff8fb361b47a882ba5260706209d919f5c39d629c5b182c7232d307f6。exists_six_witness 给出 K₁₄ 的基染色与逐色两步证书，result 直接否证六叶情形。exists_blowup_avoiding 对每个自然数 a 给出阶 N=2a+1+⌊(2a+1)/13⌋ 的三边染色并排除任意普通避色双星副本，前提列表中的 a 没有额外下界。a≤5 时该阶比树少一个顶点。exists_no_spanning_copy 另取 6≤a，此时 N≥2a+2，沿顶点包含限制染色得到树阶的坏染色。a=9 满足前提，N=19+⌊19/13⌋=20，假设全称目标成立即可将其应用于该 χ，与 ¬HasSpanningCopy χ 矛盾。上游 Coloring 9 的宿主是 Fin 20，DoubleStarVertices 9、doubleStar 9 与冻结邻接分支相同，HasSpanningCopy 的见证和图包含也相同。交接中的 Solution.lean 正是对这个实例应用否定。a=6 至 12 时 N 恰为树阶。存在严格额外顶点的 exists_blowup_linear_excess 要求 a≥13，附带 28a<13(N+1)，适用于 Problem 9.2 的线性超额子问。九叶实例没有该前提。 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L225-L242 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L299-L381 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L120-L154\n\n从 SixLeafWitness.lean 提取 14×14 对称基表，复算每一无序点对及每一颜色。基表 273 项中 91 项由该色中心边满足，182 项找到第三个顶点作为同色公共邻点。独立构造 K₂₀ 染色时，对不同模十四类的顶点，用基表在两个剩余类之间的颜色，同类边赋色 0。复算得到 570 项中 190 项直接命中中心边颜色，余下 380 项全部找到与两个中心均不同的同色公共邻点。若中心边已经为拟遗漏的 c 色，则副本已使用 c。否则公共邻点到两个中心的边都为 c。任何二十顶点副本都必须覆盖它，它只能充当某个中心的叶，因而仍使用 c。对每个中心对和每个 c 都成立，所以每个 D(9,9) 普通副本均用齐三色。一般放大时令 q=⌊(2a+1)/13⌋，把 2a+1 写成 13q+r 得 N=14q+r，每个模十四顶点类至少 q 个点。若中心在不同类，基表证书给出共同的 c 邻类。若在同类，将该类和任一不同基顶点应用逐色两步证书，可找出该类的一个 c 邻类。由此在 q≥1 时至少 q 个宿主顶点均不能作为任一中心的叶，且不等于两个中心。副本最多留下 N−(2a+2)=q−1 个未用顶点，产生矛盾。此论证从固定表独立支持先前解答的九叶实例。 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L299-L381 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L35-L118\n\n上游机检状态按交接所引蓝图记录引用。交接所载 Trureturing 原生来源绑定项 IE-C050 ClosedTruthReadout 的 source.unlinked_operand 仍待处理，且 publicProofReceipt 为 null。本审核依据固定原文、实际注册内容、冻结 Lean 的静态对照和颜色表的独立有限复算。查重只采用指定回执的 leaves-9 行，其 HTTP 为 200，candidates 为空，nextBefore 为 null。审核范例的 Sun 题面和数学条件属于其自己的请求。 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/Blueprint/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.md#L35-L47 https://github.com/the-omega-institute/trureturing/issues/44314#issuecomment-7712135803",
+  "source_digest": "7731225c966cb051a144603dfd9082c92badfa9d3bff521fca6fa852c7517c06",
+  "target_id": "proposition"
+}
